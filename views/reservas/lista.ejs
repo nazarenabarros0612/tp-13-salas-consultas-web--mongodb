@@ -1,0 +1,184 @@
+<%
+  function enlacePagina(numero) {
+    const parametros = new URLSearchParams();
+
+    if (criterios.q) parametros.set("q", criterios.q);
+    if (criterios.sala) parametros.set("sala", criterios.sala);
+
+    parametros.set("orden", criterios.orden);
+    parametros.set("pagina", String(numero));
+    parametros.set("limite", String(criterios.limite));
+
+    return `/reservas?${parametros.toString()}`;
+  }
+%>
+
+<section>
+  <div class="encabezado-seccion">
+    <div>
+      <span class="etiqueta"><%= seccion %></span>
+      <h1>Reservas de salas</h1>
+      <p>Buscá, filtrá y ordená las reservas registradas.</p>
+    </div>
+
+    <a class="boton" href="/reservas/nueva">Nueva reserva</a>
+  </div>
+
+  <form class="tarjeta formulario" method="get" action="/reservas">
+    <div class="campo">
+      <label for="q">Estudiante</label>
+      <input
+        id="q"
+        name="q"
+        type="text"
+        maxlength="60"
+        value="<%= criterios.q %>"
+        placeholder="Buscar por nombre o fragmento"
+      >
+    </div>
+
+    <div class="campo">
+      <label for="sala">Sala</label>
+      <input
+        id="sala"
+        name="sala"
+        type="text"
+        maxlength="80"
+        list="salas-disponibles"
+        value="<%= criterios.sala %>"
+        placeholder="Filtrar por sala exacta"
+      >
+
+      <datalist id="salas-disponibles">
+        <option value="Sala Norte"></option>
+        <option value="Sala Sur"></option>
+        <option value="Sala Multimedia"></option>
+      </datalist>
+    </div>
+
+    <div class="campo">
+      <label for="orden">Ordenar por</label>
+      <select id="orden" name="orden">
+        <option
+          value="estudiante"
+          <%= criterios.orden === "estudiante" ? "selected" : "" %>
+        >
+          Estudiante (A-Z)
+        </option>
+
+        <option
+          value="personas-asc"
+          <%= criterios.orden === "personas-asc" ? "selected" : "" %>
+        >
+          Personas (menor a mayor)
+        </option>
+
+        <option
+          value="personas-desc"
+          <%= criterios.orden === "personas-desc" ? "selected" : "" %>
+        >
+          Personas (mayor a menor)
+        </option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="limite">Resultados por página</label>
+      <select id="limite" name="limite">
+        <% [2, 5, 10, 20].forEach((cantidad) => { %>
+          <option
+            value="<%= cantidad %>"
+            <%= criterios.limite === cantidad ? "selected" : "" %>
+          >
+            <%= cantidad %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="acciones">
+      <button class="boton" type="submit">Buscar</button>
+      <a class="enlace" href="/reservas">Limpiar criterios</a>
+    </div>
+  </form>
+
+  <p class="dato">
+    Total de coincidencias:
+    <strong><%= resultado.total %></strong>
+  </p>
+
+  <% if (resultado.total === 0) { %>
+    <div class="tarjeta estado-vacio">
+      <h2>No hay coincidencias</h2>
+      <p>No se encontraron reservas con los criterios indicados.</p>
+      <a class="boton" href="/reservas">Limpiar criterios</a>
+    </div>
+
+  <% } else if (reservas.length === 0) { %>
+    <div class="tarjeta estado-vacio">
+      <h2>Página fuera de los resultados</h2>
+      <p>
+        La página solicitada no contiene reservas.
+        Hay <%= resultado.paginas %> páginas disponibles.
+      </p>
+
+      <a class="boton" href="<%= enlacePagina(1) %>">
+        Volver a la primera página
+      </a>
+    </div>
+
+  <% } else { %>
+    <div class="grilla">
+      <% reservas.forEach((reserva) => { %>
+        <article class="tarjeta reserva-card">
+          <div class="card-cabecera">
+            <span class="numero">#<%= reserva.id %></span>
+            <span class="turno"><%= reserva.turno %></span>
+          </div>
+
+          <h2><%= reserva.estudiante %></h2>
+
+          <p class="dato">
+            <strong>Sala:</strong> <%= reserva.sala %>
+          </p>
+
+          <p class="dato">
+            <strong>Fecha:</strong> <%= reserva.fecha %>
+          </p>
+
+          <p class="dato">
+            <strong>Personas:</strong> <%= reserva.personas %>
+          </p>
+
+          <div class="acciones">
+            <a class="enlace" href="/reservas/<%= reserva.id %>">
+              Ver detalle
+            </a>
+
+            <a class="boton" href="/reservas/<%= reserva.id %>/editar">
+              Editar
+            </a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <nav class="acciones" aria-label="Paginación">
+      <% if (resultado.pagina > 1) { %>
+        <a class="boton" href="<%= enlacePagina(resultado.pagina - 1) %>">
+          Anterior
+        </a>
+      <% } %>
+
+      <span>
+        Página <%= resultado.pagina %> de <%= resultado.paginas %>
+      </span>
+
+      <% if (resultado.pagina < resultado.paginas) { %>
+        <a class="boton" href="<%= enlacePagina(resultado.pagina + 1) %>">
+          Siguiente
+        </a>
+      <% } %>
+    </nav>
+  <% } %>
+</section>

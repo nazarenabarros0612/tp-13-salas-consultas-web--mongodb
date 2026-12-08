@@ -1,0 +1,28 @@
+{
+  "name": "tp-13-salas-consultas-web-mongodb",
+  "version": "1.0.0",
+  "description": "Trabajo práctico 13 - Búsqueda, filtros, ordenamiento y paginación de reservas con MongoDB",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "format": "prettier --write src scripts",
+    "format:check": "prettier --check src scripts",
+    "lint": "eslint src scripts",
+    "check": "npm run format:check && npm run lint",
+    "db:comprobar": "node --env-file=.env scripts/comprobar-conexion.js",
+    "db:crear": "node --env-file=.env scripts/crear-reserva.js",
+    "db:listar": "node --env-file=.env scripts/listar-reservas.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "mongoose": "9.10.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+<section class="formulario-seccion">
+    <div class="formulario-cabecera">
+      <span class="etiqueta">RESERVA #<%= reserva.id %></span>
+  
+      <h1>Confirmar eliminación</h1>
+  
+      <p>
+        Vas a eliminar esta reserva de forma permanente.
+      </p>
+    </div>
+  
+    <div class="tarjeta formulario">
+      <div class="datos">
+        <div class="dato-grande">
+          <span>Estudiante</span>
+          <strong><%= reserva.estudiante %></strong>
+        </div>
+  
+        <div class="dato-grande">
+          <span>Sala</span>
+          <strong><%= reserva.sala %></strong>
+        </div>
+  
+        <div class="dato-grande">
+          <span>Fecha</span>
+          <strong><%= reserva.fecha %></strong>
+        </div>
+  
+        <div class="dato-grande">
+          <span>Turno</span>
+          <strong><%= reserva.turno %></strong>
+        </div>
+      </div>
+  
+      <p>Identificador: <%= reserva.id %></p>
+  
+      <p>
+        Esta acción es permanente y no se puede deshacer
+        desde la aplicación.
+      </p>
+  
+      <% if (error) { %>
+        <p class="error" role="alert"><%= error %></p>
+      <% } %>
+  
+      <form
+        action="/reservas/<%= reserva.id %>/eliminar"
+        method="POST"
+      >
+        <input type="hidden" name="confirmar" value="si">
+  
+        <div class="acciones">
+          <button class="boton" type="submit">
+            Confirmar eliminación
+          </button>
+  
+          <a class="boton boton-secundario" href="/reservas">
+            Cancelar y conservar
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>

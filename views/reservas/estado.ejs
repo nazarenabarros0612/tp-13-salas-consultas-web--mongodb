@@ -1,0 +1,52 @@
+<section class="formulario-seccion">
+    <div class="formulario-cabecera">
+      <span class="etiqueta">RESERVA #<%= id %></span>
+      <h1>Cambiar estado</h1>
+      <p>
+        Esta acción modifica solamente el estado.
+        Los demás datos de la reserva se conservan.
+      </p>
+    </div>
+  
+    <form
+      class="tarjeta formulario"
+      action="/reservas/<%= id %>/estado"
+      method="POST"
+    >
+      <% if (error) { %>
+        <p class="error" role="alert"><%= error %></p>
+      <% } %>
+  
+      <div class="campo">
+        <label for="estado">Estado de la reserva</label>
+  
+        <select id="estado" name="estado" required>
+          <option value="">Elegí un estado</option>
+  
+          <option
+            value="pendiente"
+            <%= valores.estado === "pendiente" ? "selected" : "" %>
+          >
+            Pendiente
+          </option>
+  
+          <option
+            value="confirmada"
+            <%= valores.estado === "confirmada" ? "selected" : "" %>
+          >
+            Confirmada
+          </option>
+        </select>
+      </div>
+  
+      <div class="acciones">
+        <button class="boton" type="submit">
+          Guardar estado
+        </button>
+  
+        <a class="boton boton-secundario" href="/reservas">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </section>
